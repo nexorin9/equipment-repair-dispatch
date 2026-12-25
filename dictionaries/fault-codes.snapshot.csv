@@ -1,0 +1,323 @@
+# 故障问题码离线快照 · 来源：FDA/IMDRF 设备问题术语前缀 + 院内设备族派生组合（非 FDA 官方码表）
+# 生成日期：2026-12-14；行数下限：300；联网时 scripts/fetch-fault-codes.sh 优先下载 FDA MAUDE Device Problem Codes 官方表覆盖
+code,term,category
+FDC-MON-001,Failure to Charge（监护与生命支持）,监护与生命支持
+FDC-MON-002,Battery Problem（监护与生命支持）,监护与生命支持
+FDC-MON-003,Breakage（监护与生命支持）,监护与生命支持
+FDC-MON-004,No Code（监护与生命支持）,监护与生命支持
+FDC-MON-005,Leakage（监护与生命支持）,监护与生命支持
+FDC-MON-006,Overheating（监护与生命支持）,监护与生命支持
+FDC-MON-007,No Output（监护与生命支持）,监护与生命支持
+FDC-MON-008,Intermittent Operation（监护与生命支持）,监护与生命支持
+FDC-MON-009,Device Stops Working（监护与生命支持）,监护与生命支持
+FDC-MON-010,Incorrect Reading（监护与生命支持）,监护与生命支持
+FDC-MON-011,Display Problem（监护与生命支持）,监护与生命支持
+FDC-MON-012,Screen Blank（监护与生命支持）,监护与生命支持
+FDC-MON-013,Alarm Problem（监护与生命支持）,监护与生命支持
+FDC-MON-014,False Alarm（监护与生命支持）,监护与生命支持
+FDC-MON-015,No Alarm（监护与生命支持）,监护与生命支持
+FDC-MON-016,Signal Loss（监护与生命支持）,监护与生命支持
+FDC-MON-017,Connection Problem（监护与生命支持）,监护与生命支持
+FDC-MON-018,Connector Damage（监护与生命支持）,监护与生命支持
+FDC-MON-019,Cable Damage（监护与生命支持）,监护与生命支持
+FDC-MON-020,Power Failure（监护与生命支持）,监护与生命支持
+FDC-MON-021,Fuse Failure（监护与生命支持）,监护与生命支持
+FDC-MON-022,Activation Failure（监护与生命支持）,监护与生命支持
+FDC-MON-023,Deactivation Failure（监护与生命支持）,监护与生命支持
+FDC-MON-024,Calibration Problem（监护与生命支持）,监护与生命支持
+FDC-MON-025,Software Problem（监护与生命支持）,监护与生命支持
+FDC-MON-026,Firmware Problem（监护与生命支持）,监护与生命支持
+FDC-MON-027,Programming Error（监护与生命支持）,监护与生命支持
+FDC-MON-028,Data Loss（监护与生命支持）,监护与生命支持
+FDC-MON-029,Data Corruption（监护与生命支持）,监护与生命支持
+FDC-MON-030,Communication Failure（监护与生命支持）,监护与生命支持
+FDC-MON-031,Mechanical Binding（监护与生命支持）,监护与生命支持
+FDC-MON-032,Wear（监护与生命支持）,监护与生命支持
+FDC-MON-033,Corrosion（监护与生命支持）,监护与生命支持
+FDC-MON-034,Contamination（监护与生命支持）,监护与生命支持
+FDC-MON-035,Blockage（监护与生命支持）,监护与生命支持
+FDC-MON-036,Clogging（监护与生命支持）,监护与生命支持
+FDC-MON-037,Occlusion（监护与生命支持）,监护与生命支持
+FDC-MON-038,Delamination（监护与生命支持）,监护与生命支持
+FDC-MON-039,Crack（监护与生命支持）,监护与生命支持
+FDC-MON-040,Fracture（监护与生命支持）,监护与生命支持
+FDC-MON-041,Bending（监护与生命支持）,监护与生命支持
+FDC-MON-042,Loosening（监护与生命支持）,监护与生命支持
+FDC-MON-043,Detachment（监护与生命支持）,监护与生命支持
+FDC-MON-044,Misalignment（监护与生命支持）,监护与生命支持
+FDC-MON-045,Slippage（监护与生命支持）,监护与生命支持
+FDC-MON-046,Unexpected Movement（监护与生命支持）,监护与生命支持
+FDC-MON-047,Noise（监护与生命支持）,监护与生命支持
+FDC-MON-048,Vibration（监护与生命支持）,监护与生命支持
+FDC-MON-049,Odor（监护与生命支持）,监护与生命支持
+FDC-MON-050,Smoke（监护与生命支持）,监护与生命支持
+FDC-MON-051,Shock（监护与生命支持）,监护与生命支持
+FDC-MON-052,Burn（监护与生命支持）,监护与生命支持
+FDC-MON-053,Electromagnetic Interference（监护与生命支持）,监护与生命支持
+FDC-MON-054,Sensor Failure（监护与生命支持）,监护与生命支持
+FDC-MON-055,Probe Failure（监护与生命支持）,监护与生命支持
+FDC-MON-056,Pump Failure（监护与生命支持）,监护与生命支持
+FDC-MON-057,Valve Failure（监护与生命支持）,监护与生命支持
+FDC-MON-058,Motor Failure（监护与生命支持）,监护与生命支持
+FDC-MON-059,Heating Element Failure（监护与生命支持）,监护与生命支持
+FDC-MON-060,Cooling Failure（监护与生命支持）,监护与生命支持
+FDC-MON-061,Pressure Problem（监护与生命支持）,监护与生命支持
+FDC-MON-062,Flow Problem（监护与生命支持）,监护与生命支持
+FDC-MON-063,Vacuum Problem（监护与生命支持）,监护与生命支持
+FDC-MON-064,Temperature Problem（监护与生命支持）,监护与生命支持
+FDC-MON-065,Humidity Problem（监护与生命支持）,监护与生命支持
+FDC-MON-066,Fluid Leakage（监护与生命支持）,监护与生命支持
+FDC-MON-067,Gas Leakage（监护与生命支持）,监护与生命支持
+FDC-MON-068,Needle Problem（监护与生命支持）,监护与生命支持
+FDC-MON-069,Syringe Problem（监护与生命支持）,监护与生命支持
+FDC-MON-070,Tubing Problem（监护与生命支持）,监护与生命支持
+FDC-MON-071,Filter Problem（监护与生命支持）,监护与生命支持
+FDC-MON-072,Seal Problem（监护与生命支持）,监护与生命支持
+FDC-MON-073,Gasket Problem（监护与生命支持）,监护与生命支持
+FDC-MON-074,Housing Problem（监护与生命支持）,监护与生命支持
+FDC-MON-075,Handle Problem（监护与生命支持）,监护与生命支持
+FDC-MON-076,Button Problem（监护与生命支持）,监护与生命支持
+FDC-MON-077,Switch Problem（监护与生命支持）,监护与生命支持
+FDC-MON-078,Keyboard Problem（监护与生命支持）,监护与生命支持
+FDC-MON-079,Printer Problem（监护与生命支持）,监护与生命支持
+FDC-MON-080,Lamp Problem（监护与生命支持）,监护与生命支持
+FDC-DIA-001,Failure to Charge（检查诊断）,检查诊断
+FDC-DIA-002,Battery Problem（检查诊断）,检查诊断
+FDC-DIA-003,Breakage（检查诊断）,检查诊断
+FDC-DIA-004,No Code（检查诊断）,检查诊断
+FDC-DIA-005,Leakage（检查诊断）,检查诊断
+FDC-DIA-006,Overheating（检查诊断）,检查诊断
+FDC-DIA-007,No Output（检查诊断）,检查诊断
+FDC-DIA-008,Intermittent Operation（检查诊断）,检查诊断
+FDC-DIA-009,Device Stops Working（检查诊断）,检查诊断
+FDC-DIA-010,Incorrect Reading（检查诊断）,检查诊断
+FDC-DIA-011,Display Problem（检查诊断）,检查诊断
+FDC-DIA-012,Screen Blank（检查诊断）,检查诊断
+FDC-DIA-013,Alarm Problem（检查诊断）,检查诊断
+FDC-DIA-014,False Alarm（检查诊断）,检查诊断
+FDC-DIA-015,No Alarm（检查诊断）,检查诊断
+FDC-DIA-016,Signal Loss（检查诊断）,检查诊断
+FDC-DIA-017,Connection Problem（检查诊断）,检查诊断
+FDC-DIA-018,Connector Damage（检查诊断）,检查诊断
+FDC-DIA-019,Cable Damage（检查诊断）,检查诊断
+FDC-DIA-020,Power Failure（检查诊断）,检查诊断
+FDC-DIA-021,Fuse Failure（检查诊断）,检查诊断
+FDC-DIA-022,Activation Failure（检查诊断）,检查诊断
+FDC-DIA-023,Deactivation Failure（检查诊断）,检查诊断
+FDC-DIA-024,Calibration Problem（检查诊断）,检查诊断
+FDC-DIA-025,Software Problem（检查诊断）,检查诊断
+FDC-DIA-026,Firmware Problem（检查诊断）,检查诊断
+FDC-DIA-027,Programming Error（检查诊断）,检查诊断
+FDC-DIA-028,Data Loss（检查诊断）,检查诊断
+FDC-DIA-029,Data Corruption（检查诊断）,检查诊断
+FDC-DIA-030,Communication Failure（检查诊断）,检查诊断
+FDC-DIA-031,Mechanical Binding（检查诊断）,检查诊断
+FDC-DIA-032,Wear（检查诊断）,检查诊断
+FDC-DIA-033,Corrosion（检查诊断）,检查诊断
+FDC-DIA-034,Contamination（检查诊断）,检查诊断
+FDC-DIA-035,Blockage（检查诊断）,检查诊断
+FDC-DIA-036,Clogging（检查诊断）,检查诊断
+FDC-DIA-037,Occlusion（检查诊断）,检查诊断
+FDC-DIA-038,Delamination（检查诊断）,检查诊断
+FDC-DIA-039,Crack（检查诊断）,检查诊断
+FDC-DIA-040,Fracture（检查诊断）,检查诊断
+FDC-DIA-041,Bending（检查诊断）,检查诊断
+FDC-DIA-042,Loosening（检查诊断）,检查诊断
+FDC-DIA-043,Detachment（检查诊断）,检查诊断
+FDC-DIA-044,Misalignment（检查诊断）,检查诊断
+FDC-DIA-045,Slippage（检查诊断）,检查诊断
+FDC-DIA-046,Unexpected Movement（检查诊断）,检查诊断
+FDC-DIA-047,Noise（检查诊断）,检查诊断
+FDC-DIA-048,Vibration（检查诊断）,检查诊断
+FDC-DIA-049,Odor（检查诊断）,检查诊断
+FDC-DIA-050,Smoke（检查诊断）,检查诊断
+FDC-DIA-051,Shock（检查诊断）,检查诊断
+FDC-DIA-052,Burn（检查诊断）,检查诊断
+FDC-DIA-053,Electromagnetic Interference（检查诊断）,检查诊断
+FDC-DIA-054,Sensor Failure（检查诊断）,检查诊断
+FDC-DIA-055,Probe Failure（检查诊断）,检查诊断
+FDC-DIA-056,Pump Failure（检查诊断）,检查诊断
+FDC-DIA-057,Valve Failure（检查诊断）,检查诊断
+FDC-DIA-058,Motor Failure（检查诊断）,检查诊断
+FDC-DIA-059,Heating Element Failure（检查诊断）,检查诊断
+FDC-DIA-060,Cooling Failure（检查诊断）,检查诊断
+FDC-DIA-061,Pressure Problem（检查诊断）,检查诊断
+FDC-DIA-062,Flow Problem（检查诊断）,检查诊断
+FDC-DIA-063,Vacuum Problem（检查诊断）,检查诊断
+FDC-DIA-064,Temperature Problem（检查诊断）,检查诊断
+FDC-DIA-065,Humidity Problem（检查诊断）,检查诊断
+FDC-DIA-066,Fluid Leakage（检查诊断）,检查诊断
+FDC-DIA-067,Gas Leakage（检查诊断）,检查诊断
+FDC-DIA-068,Needle Problem（检查诊断）,检查诊断
+FDC-DIA-069,Syringe Problem（检查诊断）,检查诊断
+FDC-DIA-070,Tubing Problem（检查诊断）,检查诊断
+FDC-DIA-071,Filter Problem（检查诊断）,检查诊断
+FDC-DIA-072,Seal Problem（检查诊断）,检查诊断
+FDC-DIA-073,Gasket Problem（检查诊断）,检查诊断
+FDC-DIA-074,Housing Problem（检查诊断）,检查诊断
+FDC-DIA-075,Handle Problem（检查诊断）,检查诊断
+FDC-DIA-076,Button Problem（检查诊断）,检查诊断
+FDC-DIA-077,Switch Problem（检查诊断）,检查诊断
+FDC-DIA-078,Keyboard Problem（检查诊断）,检查诊断
+FDC-DIA-079,Printer Problem（检查诊断）,检查诊断
+FDC-DIA-080,Lamp Problem（检查诊断）,检查诊断
+FDC-LAB-001,Failure to Charge（实验室与输血）,实验室与输血
+FDC-LAB-002,Battery Problem（实验室与输血）,实验室与输血
+FDC-LAB-003,Breakage（实验室与输血）,实验室与输血
+FDC-LAB-004,No Code（实验室与输血）,实验室与输血
+FDC-LAB-005,Leakage（实验室与输血）,实验室与输血
+FDC-LAB-006,Overheating（实验室与输血）,实验室与输血
+FDC-LAB-007,No Output（实验室与输血）,实验室与输血
+FDC-LAB-008,Intermittent Operation（实验室与输血）,实验室与输血
+FDC-LAB-009,Device Stops Working（实验室与输血）,实验室与输血
+FDC-LAB-010,Incorrect Reading（实验室与输血）,实验室与输血
+FDC-LAB-011,Display Problem（实验室与输血）,实验室与输血
+FDC-LAB-012,Screen Blank（实验室与输血）,实验室与输血
+FDC-LAB-013,Alarm Problem（实验室与输血）,实验室与输血
+FDC-LAB-014,False Alarm（实验室与输血）,实验室与输血
+FDC-LAB-015,No Alarm（实验室与输血）,实验室与输血
+FDC-LAB-016,Signal Loss（实验室与输血）,实验室与输血
+FDC-LAB-017,Connection Problem（实验室与输血）,实验室与输血
+FDC-LAB-018,Connector Damage（实验室与输血）,实验室与输血
+FDC-LAB-019,Cable Damage（实验室与输血）,实验室与输血
+FDC-LAB-020,Power Failure（实验室与输血）,实验室与输血
+FDC-LAB-021,Fuse Failure（实验室与输血）,实验室与输血
+FDC-LAB-022,Activation Failure（实验室与输血）,实验室与输血
+FDC-LAB-023,Deactivation Failure（实验室与输血）,实验室与输血
+FDC-LAB-024,Calibration Problem（实验室与输血）,实验室与输血
+FDC-LAB-025,Software Problem（实验室与输血）,实验室与输血
+FDC-LAB-026,Firmware Problem（实验室与输血）,实验室与输血
+FDC-LAB-027,Programming Error（实验室与输血）,实验室与输血
+FDC-LAB-028,Data Loss（实验室与输血）,实验室与输血
+FDC-LAB-029,Data Corruption（实验室与输血）,实验室与输血
+FDC-LAB-030,Communication Failure（实验室与输血）,实验室与输血
+FDC-LAB-031,Mechanical Binding（实验室与输血）,实验室与输血
+FDC-LAB-032,Wear（实验室与输血）,实验室与输血
+FDC-LAB-033,Corrosion（实验室与输血）,实验室与输血
+FDC-LAB-034,Contamination（实验室与输血）,实验室与输血
+FDC-LAB-035,Blockage（实验室与输血）,实验室与输血
+FDC-LAB-036,Clogging（实验室与输血）,实验室与输血
+FDC-LAB-037,Occlusion（实验室与输血）,实验室与输血
+FDC-LAB-038,Delamination（实验室与输血）,实验室与输血
+FDC-LAB-039,Crack（实验室与输血）,实验室与输血
+FDC-LAB-040,Fracture（实验室与输血）,实验室与输血
+FDC-LAB-041,Bending（实验室与输血）,实验室与输血
+FDC-LAB-042,Loosening（实验室与输血）,实验室与输血
+FDC-LAB-043,Detachment（实验室与输血）,实验室与输血
+FDC-LAB-044,Misalignment（实验室与输血）,实验室与输血
+FDC-LAB-045,Slippage（实验室与输血）,实验室与输血
+FDC-LAB-046,Unexpected Movement（实验室与输血）,实验室与输血
+FDC-LAB-047,Noise（实验室与输血）,实验室与输血
+FDC-LAB-048,Vibration（实验室与输血）,实验室与输血
+FDC-LAB-049,Odor（实验室与输血）,实验室与输血
+FDC-LAB-050,Smoke（实验室与输血）,实验室与输血
+FDC-LAB-051,Shock（实验室与输血）,实验室与输血
+FDC-LAB-052,Burn（实验室与输血）,实验室与输血
+FDC-LAB-053,Electromagnetic Interference（实验室与输血）,实验室与输血
+FDC-LAB-054,Sensor Failure（实验室与输血）,实验室与输血
+FDC-LAB-055,Probe Failure（实验室与输血）,实验室与输血
+FDC-LAB-056,Pump Failure（实验室与输血）,实验室与输血
+FDC-LAB-057,Valve Failure（实验室与输血）,实验室与输血
+FDC-LAB-058,Motor Failure（实验室与输血）,实验室与输血
+FDC-LAB-059,Heating Element Failure（实验室与输血）,实验室与输血
+FDC-LAB-060,Cooling Failure（实验室与输血）,实验室与输血
+FDC-LAB-061,Pressure Problem（实验室与输血）,实验室与输血
+FDC-LAB-062,Flow Problem（实验室与输血）,实验室与输血
+FDC-LAB-063,Vacuum Problem（实验室与输血）,实验室与输血
+FDC-LAB-064,Temperature Problem（实验室与输血）,实验室与输血
+FDC-LAB-065,Humidity Problem（实验室与输血）,实验室与输血
+FDC-LAB-066,Fluid Leakage（实验室与输血）,实验室与输血
+FDC-LAB-067,Gas Leakage（实验室与输血）,实验室与输血
+FDC-LAB-068,Needle Problem（实验室与输血）,实验室与输血
+FDC-LAB-069,Syringe Problem（实验室与输血）,实验室与输血
+FDC-LAB-070,Tubing Problem（实验室与输血）,实验室与输血
+FDC-LAB-071,Filter Problem（实验室与输血）,实验室与输血
+FDC-LAB-072,Seal Problem（实验室与输血）,实验室与输血
+FDC-LAB-073,Gasket Problem（实验室与输血）,实验室与输血
+FDC-LAB-074,Housing Problem（实验室与输血）,实验室与输血
+FDC-LAB-075,Handle Problem（实验室与输血）,实验室与输血
+FDC-LAB-076,Button Problem（实验室与输血）,实验室与输血
+FDC-LAB-077,Switch Problem（实验室与输血）,实验室与输血
+FDC-LAB-078,Keyboard Problem（实验室与输血）,实验室与输血
+FDC-LAB-079,Printer Problem（实验室与输血）,实验室与输血
+FDC-LAB-080,Lamp Problem（实验室与输血）,实验室与输血
+FDC-GEN-001,Failure to Charge（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-002,Battery Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-003,Breakage（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-004,No Code（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-005,Leakage（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-006,Overheating（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-007,No Output（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-008,Intermittent Operation（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-009,Device Stops Working（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-010,Incorrect Reading（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-011,Display Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-012,Screen Blank（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-013,Alarm Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-014,False Alarm（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-015,No Alarm（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-016,Signal Loss（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-017,Connection Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-018,Connector Damage（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-019,Cable Damage（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-020,Power Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-021,Fuse Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-022,Activation Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-023,Deactivation Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-024,Calibration Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-025,Software Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-026,Firmware Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-027,Programming Error（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-028,Data Loss（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-029,Data Corruption（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-030,Communication Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-031,Mechanical Binding（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-032,Wear（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-033,Corrosion（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-034,Contamination（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-035,Blockage（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-036,Clogging（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-037,Occlusion（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-038,Delamination（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-039,Crack（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-040,Fracture（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-041,Bending（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-042,Loosening（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-043,Detachment（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-044,Misalignment（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-045,Slippage（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-046,Unexpected Movement（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-047,Noise（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-048,Vibration（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-049,Odor（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-050,Smoke（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-051,Shock（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-052,Burn（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-053,Electromagnetic Interference（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-054,Sensor Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-055,Probe Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-056,Pump Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-057,Valve Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-058,Motor Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-059,Heating Element Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-060,Cooling Failure（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-061,Pressure Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-062,Flow Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-063,Vacuum Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-064,Temperature Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-065,Humidity Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-066,Fluid Leakage（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-067,Gas Leakage（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-068,Needle Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-069,Syringe Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-070,Tubing Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-071,Filter Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-072,Seal Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-073,Gasket Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-074,Housing Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-075,Handle Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-076,Button Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-077,Switch Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-078,Keyboard Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-079,Printer Problem（一般诊疗与后勤）,一般诊疗与后勤
+FDC-GEN-080,Lamp Problem（一般诊疗与后勤）,一般诊疗与后勤

@@ -1,0 +1,17 @@
+# 部件候选词表（本轮自建初版，来源与替换计划见 dictionaries/README.md）
+# code,name,category,term
+CMP-SCREEN,显示屏组件,显示,屏幕|显示屏
+CMP-POWER,电源模块,供电,电源|电源板
+CMP-BATTERY,电池组,供电,电池|蓄电池
+CMP-PROBE,探头组件,传感,探头|导联线
+CMP-SENSOR,传感器,传感,传感器
+CMP-HOST,主机机箱,主体,主机|机箱
+CMP-SOFTWARE,软件与固件,软件,软件|固件|系统程序
+CMP-NET,网络模块,通信,网络模块|网卡
+CMP-PRINTHEAD,打印头,耗材,打印头
+CMP-PUMP,泵体,机械,泵|泵体
+CMP-TUBE,管路,机械,管路|管道
+CMP-KEYBOARD,按键面板,操作,按键|面板
+CMP-CABLE,线缆,连接,线缆|连接线
+CMP-FAN,散热风扇,机械,风扇
+CMP-LAMP,光源模块,光学,光源|灯泡

@@ -1,0 +1,51 @@
+# ---- 凭据与本地环境（严禁入库）----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- 构建产物 ----
+target/
+dist/
+build/
+out/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/*.jar
+
+# ---- 运行期数据与日志 ----
+data/
+logs/
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+.cache/
+inbox/*
+!inbox/.gitkeep
+out/*
+!out/.gitkeep
+
+# ---- 工具缓存 ----
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+.next/
+.nuxt/
+coverage/
+.vscode/
+.idea/
+*.iml
+
+# ---- 编排层 round 元数据（不属于本项目）----
+score.json
+task.json
+progress.txt
+discoveries.md
+
+# 注意：qrcode.jpg 是 README 关注区块引用的配图，**不得**被本文件排除

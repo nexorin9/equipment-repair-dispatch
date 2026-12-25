@@ -1,0 +1,6 @@
+# 报修投递样例（构造样例，非院内真实语料；口径见 fixtures/inbox/README.md）
+REPAIR_NO: REQ-4T8N2RBW
+ASSET_HINT: 急诊抢救室 除颤仪
+REPORTED_AT: 2026-11-17T03:12:00
+RAW_TEXT:
+急诊抢救室那台除颤仪一直报警，自检过不了，屏幕报错误码，主机电源灯是灭的。

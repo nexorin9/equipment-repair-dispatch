@@ -1,0 +1,6 @@
+# 报修投递样例（构造样例，非院内真实语料；口径见 fixtures/inbox/README.md）
+REPAIR_NO: REQ-7K2M9QD4
+ASSET_HINT: ICU 3床 监护仪
+REPORTED_AT: 2026-11-17T02:41:00
+RAW_TEXT:
+3床监护仪黑屏，重启还是黑，电量显示正常但是屏幕没有信号，护士站喊人都喊不应。

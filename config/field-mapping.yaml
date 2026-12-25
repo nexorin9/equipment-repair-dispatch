@@ -1,0 +1,33 @@
+# 变量 ⇄ 台账报文字段映射。左侧是流程变量名，右侧是接口字段名。
+# 请求侧缺任一必填映射项即建 MAPPING_FAILED incident 并阻止发请求。
+version: 1.0.0
+endpoints:
+  listAssets:
+    method: GET
+    path: /api/v1/equipment-assets
+    query:
+      dept_code: dept_code
+      asset_name: asset_name
+      asset_code: asset_code
+  writeRepairOrder:
+    method: POST
+    path: /api/v1/repair-orders
+    request:
+      repair_no: repair_no
+      asset_code: asset_code
+      dept_code: dept_code
+      priority: priority
+      fault_card: fault_card
+      assigned_engineer: assigned_engineer
+      state: state
+      disposal_note: disposal_note
+      closed_at: closed_at
+    response:
+      receipt_no: receipt_no
+      accepted_state: accepted_state
+  readRepairOrders:
+    method: GET
+    path: /api/v1/repair-orders
+    query:
+      from: from
+      to: to

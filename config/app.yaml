@@ -1,0 +1,30 @@
+# 运行期默认值（凭据永远从环境变量读，不写在这里）
+configVersion: 1
+specVersion: 1.0.0
+extract:
+  confidenceThreshold: 0.6
+  maxTextChars: 4000
+model:
+  provider: openai-compatible
+  promptVersion: fault-card-v3
+  maxRetries: 2
+  timeoutMs: 20000
+connector:
+  maxAttempts: 3
+  baseDelayMs: 100
+  retryOn429: true
+jobs:
+  maxPoolSize: 4
+  queueSize: 64
+  pollIntervalSeconds: 30
+  reminderAfterMinutes: 40
+  escalateAfterMinutes: 120
+  partsReminderHours: 24
+  dailyReportHour: 8
+ledger:
+  basisIndexMinRows: 300
+ui:
+  width: 1280
+  height: 768
+  compactWidth: 1024
+  compactHeight: 640

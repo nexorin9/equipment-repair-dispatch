@@ -1,0 +1,214 @@
+# 医疗设备报修调度系统 · 判定规则表
+#
+# 本文件是「判定内核」的唯一规则真源：代码不内置判定条件，全部从本文件读。
+# 每条规则都带 basis（依据）：文号 + 语料文件 + 条款号 + 原文引用。
+# 依据语料来自 ../../domain/corpus（真实公开文件），文号取自各文件同名 .meta.json。
+#
+# 维护约定：
+#   - 新增/修改规则只改本文件；代码只读，不写死判定条件。
+#   - sla_minutes 为本院默认响应时限，来源标注为「本院默认配置（非文件规定）」；
+#     制度文件只规定义务与时限要求（如 10 分钟 / 24 小时），不规定设备报修响应时限，
+#     故此处不冒充文件规定，可由设备科在 config/rules.yaml 内按院内口径调整。
+#   - 规则的 patterns 为正则，按 rules[].id 的先后顺序命中即停（见 order 字段）。
+
+version: "2026.11.17"
+
+# ---------------------------------------------------------------------------
+# 1) 规范句式：没有规范句式的段落（如「（一）定义」）判不出义务
+# ---------------------------------------------------------------------------
+modal:
+  patterns:
+    - "应当"
+    - "必须"
+    - "不得"
+    - "严禁"
+    - "禁止"
+    - "应予"
+    - "需(?!求|要)"
+    - "须(?!知)"
+    - "一律"
+
+# ---------------------------------------------------------------------------
+# 2) 义务类型判定：order 小者先命中；都命中不了且有规范句式 → unspecified
+# ---------------------------------------------------------------------------
+duty_rules:
+  - id: D01
+    order: 10
+    duty: signoff
+    label: 签字确认
+    patterns: ["签字", "签名", "签署"]
+  - id: D02
+    order: 20
+    duty: record
+    label: 记录留存
+    patterns: ["记录", "记载", "记入", "留存", "保存", "归档", "登记", "专册", "台账", "交班", "纳入"]
+  - id: D03
+    order: 30
+    duty: check
+    label: 核查核对
+    patterns: ["核查", "查对", "核对", "复核", "检查", "验证", "确认", "考核", "巡查", "监测", "质控", "质量控制", "评估", "论证", "规范"]
+  - id: D04
+    order: 40
+    duty: ensure_available
+    label: 可用保障
+    patterns: ["可用", "完好", "畅通", "正常运行"]
+  - id: D05
+    order: 50
+    duty: report
+    label: 上报通报
+    patterns: ["上报", "报告", "通报", "备案"]
+  - id: D06
+    order: 60
+    duty: approve
+    label: 审批论证
+    patterns: ["审批", "审核同意", "审定", "批准", "核准", "许可", "论证"]
+  - id: D07
+    order: 70
+    duty: allocate
+    label: 资源调配
+    patterns: ["建立", "配置", "调配", "配备", "资源", "明确", "制定", "设置", "设立"]
+
+# ---------------------------------------------------------------------------
+# 3) 适用范畴判定
+#    strong = 决定条款归属的子系统名词（设备 / 病历 / 处方 / 医保基金）
+#    weak   = 院内通用词（值班 / 信息安全 / 全院 …），只在没有 strong 命中时才参与判定
+#    同一 tier 内取最早出现的词；strong 优先于 weak。
+# ---------------------------------------------------------------------------
+scope_rules:
+  - scope: insurance
+    tier: strong
+    label: 医保基金与支付
+    patterns: ["医疗保障基金", "医保", "基金", "结算", "分组", "DRG", "DIP", "费率", "定点", "支付范围"]
+  - scope: pharmacy
+    tier: strong
+    label: 药品与处方
+    patterns: ["处方", "药品", "调剂", "抗菌药物", "麻醉药品", "精神药品", "药学", "用药"]
+  - scope: equipment
+    tier: strong
+    label: 设备设施
+    patterns: ["设备", "设施", "器械", "器材", "仪器"]
+  - scope: records
+    tier: strong
+    label: 病历病案与文书
+    patterns: ["病历", "病案", "文书", "入院记录", "病程记录"]
+  - scope: hospital
+    tier: weak
+    label: 院内运行（值班/安全/信息）
+    patterns: ["值班", "交接班", "交班", "信息安全", "等级保护", "全院", "泄露", "预案", "诊疗信息", "安全管理", "安全生产", "后勤"]
+
+# ---------------------------------------------------------------------------
+# 4) 时限与签字抽取
+# ---------------------------------------------------------------------------
+deadline_rules:
+  - id: T-MIN
+    unit: 分钟
+    multiplier: 1
+    pattern: "(\\d+)\\s*分钟(?:内|以内)"
+  - id: T-HOUR
+    unit: 小时
+    multiplier: 60
+    pattern: "(\\d+)\\s*小时(?:内|以内)"
+  - id: T-DAY
+    unit: 日
+    multiplier: 1440
+    pattern: "(\\d+)\\s*(?:天|日)(?:内|以内)"
+  - id: T-WEEK
+    unit: 周
+    multiplier: 10080
+    pattern: "(\\d+)\\s*周(?:内|以内)"
+
+signoff:
+  patterns: ["签字", "签名", "签署"]
+
+# scope → 是否落到设备维保工单（yes=直接承接 / manual=需人工确认 / no=不承接）
+# 注意：值必须加引号，否则 YAML 会把 yes/no 解析成布尔。
+applies_map:
+  equipment: "yes"
+  hospital: "manual"
+  records: "manual"
+  clinical: "no"
+  insurance: "no"
+  pharmacy: "no"
+  none: "no"
+
+# ---------------------------------------------------------------------------
+# 5) 优先级规则：设备层级 × 故障严重度 → p1..p4
+#    tier 取自 dictionaries/device-categories.csv 的 tier 列
+# ---------------------------------------------------------------------------
+priority_rules:
+  - id: P1
+    order: 10
+    priority: p1
+    label: 抢救与生命支持设备不可用
+    match:
+      tiers: [critical]
+      symptoms: ["SCR-NOBOOT", "SCR-NOPOWER", "SCR-ALARM", "SCR-SHOCK", "SCR-SMOKE", "SCR-DEAD", "SCR-NOWORK"]
+    sla_minutes: 30
+    sla_source: "本院默认配置（非文件规定）；依据 国卫医发〔2018〕8号 七、急危重患者抢救制度·2「确保各单元抢救设备和药品可用」要求抢救设备可用"
+    basis:
+      doc_no: "国卫医发〔2018〕8号"
+      source_file: "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.txt"
+      clause_ref: "七、急危重患者抢救制度·2"
+      quote: "医疗机构应当建立抢救资源配置与紧急调配的机制，确保各单元抢救设备和药品可用。"
+  - id: P2
+    order: 20
+    priority: p2
+    label: 监护与检测设备故障，影响床旁监测
+    match:
+      tiers: [monitoring]
+      symptoms: ["*"]
+    sla_minutes: 120
+    sla_source: "本院默认配置（非文件规定）；依据 国卫医发〔2018〕8号 十、查对制度·1 要求查对制度涵盖设备设施运行"
+    basis:
+      doc_no: "国卫医发〔2018〕8号"
+      source_file: "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.txt"
+      clause_ref: "十、查对制度·1"
+      quote: "医疗机构的查对制度应当涵盖患者身份识别、临床诊疗行为、设备设施运行和医疗环境安全等相关方面。"
+  - id: P3
+    order: 30
+    priority: p3
+    label: 一般诊疗设备故障，尚不影响抢救与床旁监测
+    match:
+      tiers: [diagnostic, general]
+      symptoms: ["*"]
+    sla_minutes: 480
+    sla_source: "本院默认配置（非文件规定）；依据 国卫医发〔2018〕8号 十、查对制度·1 要求查对制度涵盖设备设施运行"
+    basis:
+      doc_no: "国卫医发〔2018〕8号"
+      source_file: "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.txt"
+      clause_ref: "十、查对制度·1"
+      quote: "医疗机构的查对制度应当涵盖患者身份识别、临床诊疗行为、设备设施运行和医疗环境安全等相关方面。"
+  - id: P4
+    order: 40
+    priority: p4
+    label: 辅助与办公类设备故障
+    match:
+      tiers: [auxiliary]
+      symptoms: ["*"]
+    sla_minutes: 1440
+    sla_source: "本院默认配置（非文件规定）；依据 国卫医发〔2018〕8号 十、查对制度·1 要求查对制度涵盖设备设施运行"
+    basis:
+      doc_no: "国卫医发〔2018〕8号"
+      source_file: "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.txt"
+      clause_ref: "十、查对制度·1"
+      quote: "医疗机构的查对制度应当涵盖患者身份识别、临床诊疗行为、设备设施运行和医疗环境安全等相关方面。"
+
+# ---------------------------------------------------------------------------
+# 6) 派单后必须满足的合规检查项：按义务类型取自规范义务索引
+#    （只取 applies=yes 的条款；manual 的条款在工单上标「待人工确认」）
+# ---------------------------------------------------------------------------
+compliance_duty_map:
+  - duty: ensure_available
+    requirement: "保障设备可用：派单须指明设备层级与到现场时限"
+  - duty: check
+    requirement: "派单前须核对资产编码与设备状态（查对制度·设备设施运行）"
+  - duty: signoff
+    requirement: "处置过程须留痕并由交接双方签字确认"
+  - duty: record
+    requirement: "处置结论与停机时长须记入台账并可追溯"
+  - duty: allocate
+    requirement: "须明确责任岗位与资源调配（配件/外委）"
+  - duty: report
+    requirement: "须按规定上报并留存报告记录"
+  - duty: approve
+    requirement: "须经审批或论证后执行"

@@ -1,0 +1,22 @@
+# 故障现象词表（本轮自建初版，来源与替换计划见 dictionaries/README.md）
+# code,term,text,severity_hint
+SCR-NOBOOT,无法开机,设备无法开机,p1
+SCR-NOPOWER,断电,设备完全断电无任何反应,p1
+SCR-ALARM,报警,设备持续报警提示故障码,p1
+SCR-SHOCK,漏电,设备漏电发烫有焦味,p1
+SCR-SMOKE,冒烟,设备冒烟有异味,p1
+SCR-DEAD,死机,设备死机无法响应,p1
+SCR-NOWORK,不工作,设备完全不工作无任何反应,p1
+SCR-BLACKSCREEN,黑屏,屏幕黑屏无显示,p2
+SCR-BLUR,影像模糊,影像或波形模糊不清,p2
+SCR-BADVALUE,数值异常,读数明显异常超出正常范围,p2
+SCR-ERROR,报错,屏幕报错显示故障代码,p2
+SCR-NOSIGNAL,无信号,设备无信号无波形输出,p2
+SCR-NOPRINT,无法打印,打印失败无输出,p3
+SCR-NOCOOL,不制冷,制冷设备不制冷温度不降,p2
+SCR-LEAK,漏水,设备漏水渗液,p2
+SCR-NOISE,异响,设备运行有异响噪音,p3
+SCR-HANG,卡顿,设备运行卡顿反应慢,p3
+SCR-NONET,网络不通,设备联网失败无法上传数据,p3
+SCR-TOUCH,触控失灵,触摸屏失灵无响应,p3
+SCR-CALIB,校准不过,校准自检不通过无法使用,p2

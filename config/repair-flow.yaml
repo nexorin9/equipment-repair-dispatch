@@ -1,0 +1,58 @@
+# 版本化流程规格（语义对齐源产品「部署版本 + 生效期 + 节点/路由」；不引入其依赖）
+# 节点类型：human | service | timer；路由目标必须是本表内已定义节点。
+version: 1.0.0
+effectiveFrom: 2026-01-01
+effectiveTo: null
+decisionKeys:
+  - priority
+  - outsource
+  - escalate
+connectors:
+  ledgerRead: equipment-ledger-read
+  ledgerWrite: equipment-ledger-write
+  wecomNotify: wecom-webhook
+nodes:
+  - nodeKey: wait_dispatch
+    name: 待派单
+    type: human
+    timeoutMinutes: 40
+    next: dispatched
+  - nodeKey: dispatched
+    name: 已派单
+    type: service
+    timeoutMinutes: 40
+    decisionKey: priority
+    connector: ledgerWrite
+    next: accepted
+  - nodeKey: accepted
+    name: 待接单
+    type: human
+    timeoutMinutes: 40
+    next: in_progress
+  - nodeKey: in_progress
+    name: 处理中
+    type: human
+    timeoutMinutes: 120
+    decisionKey: outsource
+    next: awaiting_parts
+  - nodeKey: awaiting_parts
+    name: 待配件
+    type: human
+    timeoutMinutes: 1440
+    next: outsourced
+  - nodeKey: outsourced
+    name: 外委中
+    type: service
+    timeoutMinutes: 2880
+    connector: wecomNotify
+    next: pending_verification
+  - nodeKey: pending_verification
+    name: 待验收
+    type: human
+    timeoutMinutes: 120
+    next: closed
+  - nodeKey: closed
+    name: 已关闭
+    type: timer
+    timeoutMinutes: 0
+    next: null

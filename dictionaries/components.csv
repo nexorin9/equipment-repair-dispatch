@@ -1,0 +1,18 @@
+# 来源：dictionaries/component-terms.csv（本轮自建部件词表；替换计划见 dictionaries/README.md）
+# 子集规模下限：10
+component_code,name,category
+CMP-SCREEN,显示屏组件,显示
+CMP-POWER,电源模块,供电
+CMP-BATTERY,电池组,供电
+CMP-PROBE,探头组件,传感
+CMP-SENSOR,传感器,传感
+CMP-HOST,主机机箱,主体
+CMP-SOFTWARE,软件与固件,软件
+CMP-NET,网络模块,通信
+CMP-PRINTHEAD,打印头,耗材
+CMP-PUMP,泵体,机械
+CMP-TUBE,管路,机械
+CMP-KEYBOARD,按键面板,操作
+CMP-CABLE,线缆,连接
+CMP-FAN,散热风扇,机械
+CMP-LAMP,光源模块,光学

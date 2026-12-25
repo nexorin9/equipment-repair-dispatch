@@ -1,0 +1,6 @@
+# 报修投递样例（构造样例，非院内真实语料；口径见 fixtures/inbox/README.md）
+REPAIR_NO: REQ-6J5X3PLQ
+ASSET_HINT: 门诊二楼 超声机
+REPORTED_AT: 2026-11-17T09:05:00
+RAW_TEXT:
+门诊二楼B超机开机就报错码，探头连接正常，就是打不出图像，病人等着做检查。

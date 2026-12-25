@@ -1,0 +1,6 @@
+# 报修投递样例（构造样例，非院内真实语料；口径见 fixtures/inbox/README.md）
+REPAIR_NO: REQ-9Q3W7FHD
+ASSET_HINT: 行政楼三楼 打印机
+REPORTED_AT: 2026-11-17T10:20:00
+RAW_TEXT:
+行政楼三楼那台打印机无法打印，队列里的文件都卡住了，其它科室打单子也受影响。

@@ -1,0 +1,30 @@
+# 设备类别词表（本轮自建初版，来源与替换计划见 dictionaries/README.md）
+# code,name,tier,aliases（别名用 | 分隔，匹配时按长别名优先）
+#
+# tier 含义：critical=抢救与生命支持 / monitoring=床旁监测 / diagnostic=检查诊断 /
+#             general=一般诊疗与后勤 / auxiliary=辅助办公
+DEV-MONITOR,监护仪,monitoring,监护仪|心电监护|监护仪报警主机
+DEV-VENTILATOR,呼吸机,critical,呼吸机|无创呼吸机|呼吸机管路
+DEV-DEFIB,除颤仪,critical,除颤仪|除颤机
+DEV-INFUSION,输液泵,critical,输液泵|注射泵|输液器
+DEV-HEMO,血液透析机,critical,血透机|血液透析机|透析机
+DEV-ANES,麻醉机,critical,麻醉机|麻醉工作站
+DEV-ESU,高频电刀,critical,高频电刀|电刀
+DEV-SUCT,吸引器,general,吸引器|负压吸引器
+DEV-LAVAGE,洗胃机,general,洗胃机
+DEV-CENTRIFUGE,离心机,diagnostic,离心机
+DEV-ULTRASOUND,超声机,diagnostic,超声机|B超机|超声诊断仪
+DEV-ECG,心电图机,diagnostic,心电图机|心电图
+DEV-XRAY,DR机,diagnostic,DR机|X光机|数字化X射线摄影机
+DEV-ANALYZER,生化分析仪,diagnostic,生化分析仪|检验分析仪
+DEV-MONITOR_BP,血压计,monitoring,血压计|电子血压计
+DEV-GLUCO,血糖仪,monitoring,血糖仪|血糖测试仪
+DEV-INCUBATOR,婴儿保温箱,critical,婴儿保温箱|暖箱
+DEV-AIR,空气消毒机,general,空气消毒机|消毒机
+DEV-LED,无影灯,general,无影灯|手术无影灯
+DEV-FRIDGE,药品冷藏箱,general,冷藏箱|冰箱|低温冰箱
+DEV-PRINTER,打印机,auxiliary,打印机|标签打印机
+DEV-PC,办公电脑,auxiliary,电脑|计算机|工作站电脑
+DEV-PUMP_INFUSION,输液架,auxiliary,输液架|点滴架
+DEV-BED,电动床,auxiliary,电动床|护理床|病床
+DEV-CHAIR,轮椅,auxiliary,轮椅

@@ -1,0 +1,62 @@
+# 确定性决策表。顺序敏感：首条命中即返回，规则从上到下由特殊到一般。
+# 条件 DSL：字段 + 比较算子（== != > >= < <= in contains）+ AND/OR + 括号。
+# 变量缺失 → UNKNOWN（规则不可判定），不静默当假；类型不匹配 → TYPE_ERROR。
+version: 1.0.0
+tables:
+  priority:
+    description: 按故障影响面与停用程度定 p1-p4；模型 priority_hint 只作为变量之一，不直接决定结论。
+    rules:
+      - id: P-LIFE-SUPPORT
+        when: "tier == 'critical' AND (stopped == true OR symptom_code in ['SCR-NOBOOT','SCR-NOPOWER','SCR-ALARM','SCR-SHOCK','SCR-SMOKE'])"
+        then: p1
+        label: P1 抢救与生命支持设备不可用
+      - id: P-MONITOR-BLACK
+        when: "tier == 'monitoring' AND symptom_code == 'SCR-BLACKSCREEN'"
+        then: p2
+        label: P2 监护与检测设备故障，影响床旁监测
+      - id: P-MONITOR
+        when: "tier == 'monitoring' OR device_stopped == true"
+        then: p2
+        label: P2 床旁设备影响诊疗
+      - id: P-DIAGNOSTIC
+        when: "tier == 'diagnostic'"
+        then: p3
+        label: P3 检查诊断设备异常
+      - id: P-GENERAL
+        when: "tier == 'general' OR tier == 'auxiliary'"
+        then: p4
+        label: P4 一般诊疗与后勤设备
+  outsource:
+    description: 保修期外 / 无备件 / 需厂家处理 / 型号停产等条件；顺序敏感，先判断必须外委的硬条件。
+    rules:
+      - id: O-MODEL-EOL
+        when: "model_eol == true"
+        then: true
+        label: 型号停产，转厂家
+      - id: O-VENDOR-ONLY
+        when: "vendor_only == true OR (warranty_expired == true AND service_contract_no == null)"
+        then: true
+        label: 保修期外且无维保合同，需厂家处理
+      - id: O-NO-PARTS
+        when: "parts_available == false AND warranty_expired == true"
+        then: true
+        label: 无备件且过保
+      - id: O-IN-WARRANTY
+        when: "warranty_expired == false"
+        then: false
+        label: 保修期内，先院内处理
+  escalate:
+    description: 等待时长阈值与升级目标；wait_minutes 由活动实例 waitingSince 计算。
+    rules:
+      - id: E-CRITICAL-60
+        when: "wait_minutes >= 60 AND priority == 'p1'"
+        then: 设备科主任
+        label: 抢救设备等待超 60 分钟，升级至设备科主任
+      - id: E-GENERAL-120
+        when: "wait_minutes >= 120"
+        then: 当班主管
+        label: 等待超 120 分钟，升级至当班主管
+      - id: E-GENERAL-40
+        when: "wait_minutes >= 40"
+        then: 当班工程师
+        label: 等待超 40 分钟，催办当班工程师
